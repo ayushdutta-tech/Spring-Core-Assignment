@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id = "book1" class="com.example.Book">
+    <constructor-arg value = "101"/>
+    <constructor-arg value = "To Kill A MockingBird"/>
+    <constructor-arg value = "Harper Lee"/>
+    </bean>
+
+    <bean id = "book2" class="com.example.Book">
+        <constructor-arg value = "102"/>
+        <constructor-arg value = "A Thousand Splendid Suns"/>
+        <constructor-arg value = "Khaled Hosseini"/>
+    </bean>
+
+    <bean id = "book3" class="com.example.Book">
+        <constructor-arg value = "103"/>
+        <constructor-arg value = "One Hundred Years Of Solitude"/>
+        <constructor-arg value = "Gabriel Marquez"/>
+    </bean>
+
+    <bean id = "member" class = "com.example.Member">
+        <property name = "memberId" value="M1"/>
+        <property name = "memberName" value="Reuben Brian Dsilva"/>
+    </bean>
+
+    <bean id = "library" class = "com.example.Library">
+        <property name="libraryName" value="FrCRIT Library"/>
+        <property name="books">
+        <list>
+            <ref bean ="book1"/>
+            <ref bean ="book2"/>
+            <ref bean ="book3"/>
+        </list>
+        </property>
+        <property name="member" ref="member"/>
+    </bean>
+
+
+</beans>
